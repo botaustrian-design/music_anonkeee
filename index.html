@@ -3,160 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VibeBox Music</title>
+    <title>VibeBox — Modern Müzik Uygulaması</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="app-shell">
-        <!-- Üst Bar: Logo, Ara ve Dil/Ayarlar -->
-        <header class="top-bar">
+    <div class="app-layout">
+        <!-- Sol Kenar Çubuğu (Masaüstü) -->
+        <aside class="sidebar">
             <div class="brand">
-                <span class="brand-logo" aria-hidden="true">
+                <div class="brand-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                </span>
+                </div>
                 <div>
-                    <strong id="appName">VibeBox</strong>
-                    <small id="appSubtitle">Özel Müzik Alanı</small>
+                    <div class="brand-name">VibeBox</div>
+                    <div class="brand-sub" id="appSubtitle">Özel Müzik Alanı</div>
                 </div>
             </div>
 
-            <div class="search-box">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                <input type="search" id="searchInput" placeholder="Şarkı veya sanatçı ara...">
-            </div>
-
-            <button class="icon-btn" id="openSpotifyModalBtn" title="Spotify Playlist Linki Ekle">
-                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-            </button>
-        </header>
-
-        <!-- Orta Alan: Şarkılarım -->
-        <main class="main-content" id="songsView">
-            <div class="section-head">
-                <div>
-                    <h1 id="mySongsTitle">Şarkılarım</h1>
-                    <p id="mySongsDesc">Seçtiğin ve eklediğin parçalar burada listelenir.</p>
-                </div>
-                <button class="pill-btn" id="quickAddPlaylistBtn">
-                    <span>+ Spotify Linki</span>
+            <nav class="side-nav">
+                <button class="side-link active" id="sideSongsBtn">
+                    <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+                    <span id="navSongsLabel">Şarkılarım</span>
                 </button>
-            </div>
 
-            <div class="now-playing-card">
-                <div class="cover-box" id="coverBox">🎧</div>
-                <div class="track-meta">
-                    <div class="track-title" id="currentTitle">Henüz şarkı seçilmedi</div>
-                    <div class="track-artist" id="currentArtist">Listeden bir parça seç veya Spotify linki ekle</div>
+                <button class="side-link" id="sideSpotifyBtn">
+                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                    <span id="sideAddPlaylistLabel">Spotify Linki Ekle</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-card">
+                <div class="sidebar-card-badge">MP3 & Playlist</div>
+                <p id="sidebarHint">Kendi MP3 dosyalarını veya Spotify playlist linkini ekleyip anında dinle.</p>
+                <button class="btn-primary full" id="sidebarQuickAddBtn">+ Playlist Ekle</button>
+            </div>
+        </aside>
+
+        <!-- Ana İçerik Alanı -->
+        <div class="main-area">
+            <!-- Üst Bar: Sağda Ara -->
+            <header class="topbar">
+                <div class="mobile-brand">
+                    <span class="mini-logo">♫</span>
+                    <strong>VibeBox</strong>
                 </div>
-                <div class="player-actions">
-                    <button class="icon-btn" id="prevBtn" title="Önceki">⏮</button>
-                    <button class="play-circle" id="playBtn" title="Oynat / Duraklat">▶</button>
-                    <button class="icon-btn" id="nextBtn" title="Sonraki">⏭</button>
-                </div>
-            </div>
 
-            <div class="song-list" id="songList"></div>
-        </main>
-
-        <!-- Hesap Ekranı (Alt Sağdaki "Hesap" Butonu ile Açılır) -->
-        <section class="account-drawer" id="accountDrawer" aria-hidden="true">
-            <div class="account-header">
-                <h2 id="accountTitle">Hesap</h2>
-                <button class="icon-btn" id="closeAccountBtn" title="Kapat">✕</button>
-            </div>
-
-            <div class="account-tabs">
-                <button class="tab-btn active" data-tab="profileTab" id="tabProfile">Profil</button>
-                <button class="tab-btn" data-tab="passwordTab" id="tabPassword">Passwort</button>
-                <button class="tab-btn" data-tab="editTab" id="tabEdit">Düzenleme</button>
-            </div>
-
-            <!-- Profil Sekmesi -->
-            <div class="tab-panel active" id="profileTab">
-                <div class="profile-card">
-                    <div class="avatar">😎</div>
-                    <div>
-                        <h3 id="displayProfileName">Kaan</h3>
-                        <p id="displayProfileBio">Müzik sever • Özel Liste</p>
+                <div class="topbar-right">
+                    <div class="search-wrap">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <input type="search" id="searchInput" placeholder="Şarkı veya sanatçı ara...">
                     </div>
                 </div>
-                <label class="field-label" id="lblName">Kullanıcı Adı</label>
-                <input type="text" id="profileNameInput" class="text-input" value="Kaan">
+            </header>
 
-                <label class="field-label" id="lblBio">Kısa Not</label>
-                <input type="text" id="profileBioInput" class="text-input" value="Müzik sever • Özel Liste">
+            <!-- Orta Alan: Şarkılarım -->
+            <main class="content-scroll">
+                <section class="hero-banner">
+                    <div class="hero-art" id="heroCover">🎧</div>
+                    <div class="hero-info">
+                        <span class="hero-kicker" id="heroKicker">ÇALMA LİSTESİ</span>
+                        <h1 id="mySongsTitle">Şarkılarım</h1>
+                        <p id="mySongsDesc">Seçtiğin ve eklediğin tüm parçalar burada toplanır.</p>
+                        <div class="hero-actions">
+                            <button class="btn-primary" id="heroPlayAllBtn">▶ Tümünü Çal</button>
+                            <button class="btn-glass" id="quickAddPlaylistBtn">+ Spotify Playlist Linki</button>
+                        </div>
+                    </div>
+                </section>
 
-                <button class="primary-btn" id="saveProfileBtn">Profili Kaydet</button>
-            </div>
-
-            <!-- Passwort Sekmesi -->
-            <div class="tab-panel" id="passwordTab">
-                <label class="field-label" id="lblCurrentPass">Mevcut Passwort</label>
-                <input type="password" id="currentPassInput" class="text-input" placeholder="••••••••">
-
-                <label class="field-label" id="lblNewPass">Yeni Passwort</label>
-                <input type="password" id="newPassInput" class="text-input" placeholder="Yeni şifre gir">
-
-                <button class="primary-btn" id="savePassBtn">Passwort Güncelle</button>
-                <p class="status-msg" id="passStatusMsg"></p>
-            </div>
-
-            <!-- Düzenleme Sekmesi (Dil & Liste Yönetimi) -->
-            <div class="tab-panel" id="editTab">
-                <label class="field-label" id="lblLang">Dil Seçimi</label>
-                <div class="lang-row">
-                    <button class="lang-chip active" data-lang="tr">🇹🇷 Türkçe</button>
-                    <button class="lang-chip" data-lang="de">🇩🇪 Deutsch</button>
-                    <button class="lang-chip" data-lang="en">🇬🇧 English</button>
+                <div class="list-header">
+                    <span id="colTrack"># Parça</span>
+                    <span id="colSource">Kaynak</span>
                 </div>
 
-                <label class="field-label" id="lblEditPlaylist">Liste Düzenleme</label>
-                <button class="secondary-btn" id="resetDemoSongsBtn">Varsayılan Şarkıları Yükle</button>
-            </div>
-        </section>
-
-        <!-- Spotify Playlist Linki Ekle & Parça Seç Modalı -->
-        <div class="modal-backdrop" id="spotifyModal">
-            <div class="modal-card">
-                <div class="modal-top">
-                    <h3 id="spotifyModalTitle">Spotify Playlist Linki Ekle</h3>
-                    <button class="icon-btn" id="closeSpotifyModalBtn">✕</button>
-                </div>
-
-                <p class="modal-desc" id="spotifyModalDesc">
-                    Hesap girişi yapmadan playlist linkini yapıştır, parçaları seç ve "Şarkılarım"a aktar.
-                </p>
-
-                <div class="link-row">
-                    <input type="url" id="spotifyLinkInput" class="text-input" placeholder="https://open.spotify.com/playlist/...">
-                    <button class="primary-btn compact" id="loadPlaylistBtn">Getir</button>
-                </div>
-
-                <div class="selectable-list" id="selectableTrackList"></div>
-
-                <div class="modal-footer">
-                    <span id="selectedCountText">0 parça seçildi</span>
-                    <button class="primary-btn compact" id="transferTracksBtn">Şarkılarım'a Aktar</button>
-                </div>
-            </div>
+                <div class="song-list" id="songList"></div>
+            </main>
         </div>
 
-        <!-- Alt Navigasyon (Sağda "Hesap" Butonu) -->
-        <nav class="bottom-nav">
-            <button class="nav-item active" id="navSongs">
-                <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
-                <span id="navSongsLabel">Şarkılarım</span>
-            </button>
+        <!-- Alt Sabit Oynatıcı Çubuğu (En Sağda "Hesap" Butonu) -->
+        <footer class="player-bar">
+            <div class="player-track">
+                <div class="mini-cover" id="miniCover">🎵</div>
+                <div class="mini-meta">
+                    <div class="mini-title" id="currentTitle">Şarkı seçilmedi</div>
+                    <div class="mini-artist" id="currentArtist">Listeden bir parça seç</div>
+                </div>
+            </div>
 
-            <button class="nav-item" id="navAccount">
+            <div class="player-center">
+                <div class="player-buttons">
+                    <button class="ctrl-btn" id="prevBtn" title="Önceki">
+                        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button class="play-btn" id="playBtn" title="Oynat / Duraklat">▶</button>
+                    <button class="ctrl-btn" id="nextBtn" title="Sonraki">
+                        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                </div>
+                <div class="progress-line">
+                    <span id="timeCurrent">0:00</span>
+                    <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" aria-label="İlerleme">
+                    <span id="timeTotal">0:00</span>
+                </div>
+            </div>
+
+            <div class="player-right">
+                <div class="volume-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                    <input type="range" id="volumeBar" min="0" max="1" step="0.02" value="0.85" aria-label="Ses Seviyesi">
+                </div>
+
+                <!-- Sağ Alttaki Hesap Butonu -->
+                <button class="account-pill" id="openAccountBtn">
+                    <span class="account-avatar-dot" id="navAvatar">😎</span>
+                    <span id="navAccountLabel">Hesap</span>
+                </button>
+            </div>
+        </footer>
+
+        <!-- Mobil Alt Navigasyon (Küçük Ekranlarda Ortada Şarkılarım, Sağda Hesap) -->
+        <nav class="mobile-nav">
+            <button class="m-nav-btn" id="mobileAddBtn">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                <span>Spotify</span>
+            </button>
+            <button class="m-nav-btn active" id="mobileSongsBtn">
+                <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                <span id="mNavSongsLabel">Şarkılarım</span>
+            </button>
+            <button class="m-nav-btn" id="mobileAccountBtn">
                 <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
-                <span id="navAccountLabel">Hesap</span>
+                <span id="mNavAccountLabel">Hesap</span>
             </button>
         </nav>
     </div>
 
-    <audio id="audioEngine"></audio>
+    <!-- Hesap Yan Paneli (Profil, Passwort, Düzenleme) -->
+    <div class="drawer-backdrop" id="accountBackdrop"></div>
+    <aside class="account-drawer" id="accountDrawer" aria-hidden="true">
+        <div class="drawer-head">
+            <h2 id="accountTitle">Hesap</h2>
+            <button class="icon-close" id="closeAccountBtn" title="Kapat">✕</button>
+        </div>
+
+        <div class="segmented-tabs">
+            <button class="seg-btn active" data-tab="profileTab" id="tabProfile">Profil</button>
+            <button class="seg-btn" data-tab="passwordTab" id="tabPassword">Passwort</button>
+            <button class="seg-btn" data-tab="editTab" id="tabEdit">Düzenleme</button>
+        </div>
+
+        <!-- Profil -->
+        <div class="tab-view active" id="profileTab">
+            <div class="user-banner">
+                <div class="user-pic">😎</div>
+                <div>
+                    <h3 id="displayProfileName">Kaan</h3>
+                    <p id="displayProfileBio">Müzik sever • Özel Liste</p>
+                </div>
+            </div>
+
+            <label class="field-lbl" id="lblName">Kullanıcı Adı</label>
+            <input type="text" id="profileNameInput" class="input-modern" value="Kaan">
+
+            <label class="field-lbl" id="lblBio">Profil Notu</label>
+            <input type="text" id="profileBioInput" class="input-modern" value="Müzik sever • Özel Liste">
+
+            <button class="btn-primary full" id="saveProfileBtn">Profili Kaydet</button>
+            <p class="feedback-text" id="profileStatusMsg"></p>
+        </div>
+
+        <!-- Passwort -->
+        <div class="tab-view" id="passwordTab">
+            <label class="field-lbl" id="lblCurrentPass">Mevcut Passwort</label>
+            <input type="password" id="currentPassInput" class="input-modern" placeholder="••••••••">
+
+            <label class="field-lbl" id="lblNewPass">Yeni Passwort</label>
+            <input type="password" id="newPassInput" class="input-modern" placeholder="••••••••">
+
+            <button class="btn-primary full" id="savePassBtn">Passwort Güncelle</button>
+            <p class="feedback-text" id="passStatusMsg"></p>
+        </div>
+
+        <!-- Düzenleme -->
+        <div class="tab-view" id="editTab">
+            <label class="field-lbl" id="lblLang">Dil Seçimi</label>
+            <div class="lang-grid">
+                <button class="lang-btn active" data-lang="tr">🇹🇷 Türkçe</button>
+                <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
+                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <label class="field-lbl" id="lblAddAudio">Yeni Sesli Parça Ekle (MP3 Dosya Adı veya Link)</label>
+            <input type="text" id="newSongTitleInput" class="input-modern" placeholder="Şarkı adı">
+            <input type="text" id="newSongArtistInput" class="input-modern" placeholder="Sanatçı">
+            <input type="text" id="newSongUrlInput" class="input-modern" placeholder="sarki1.mp3 veya https://.../sarki.mp3">
+            <button class="btn-primary full" id="addCustomSongBtn">Şarkılarım'a Sesli Ekle</button>
+
+            <div class="divider"></div>
+
+            <button class="btn-glass full" id="resetDemoSongsBtn">Varsayılan Listeyi Geri Yükle</button>
+        </div>
+    </aside>
+
+    <!-- Spotify Playlist Linki Ekleme Modalı -->
+    <div class="modal-overlay" id="spotifyModal">
+        <div class="modal-box">
+            <div class="drawer-head">
+                <h3 id="spotifyModalTitle">Spotify Playlist Linki Ekle</h3>
+                <button class="icon-close" id="closeSpotifyModalBtn">✕</button>
+            </div>
+            <p class="modal-sub" id="spotifyModalDesc">
+                Hesabına giriş yapmadan Spotify çalma listesi linkini yapıştır, istediğin parçaları seç ve Şarkılarım'a aktar.
+            </p>
+            <div class="link-input-group">
+                <input type="url" id="spotifyLinkInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
+                <button class="btn-primary" id="loadPlaylistBtn">Getir</button>
+            </div>
+            <div class="track-picker" id="selectableTrackList"></div>
+            <div class="modal-actions">
+                <span class="picked-info" id="selectedCountText">0</span>
+                <button class="btn-primary" id="transferTracksBtn">Şarkılarım'a Aktar</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioEngine" preload="metadata"></audio>
     <script src="app.js"></script>
 </body>
-  </html>
-  
+    </html>
+        
