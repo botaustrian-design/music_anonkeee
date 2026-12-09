@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Uygulama Başlamadan Önceki Geçiş Ekranı -->
     <div class="splash-screen" id="splashScreen" aria-label="Made by Anonke">
         <div class="splash-inner">
             <div class="splash-badge">INTRO</div>
@@ -20,7 +19,7 @@
     <div class="app-layout" id="appRoot">
         <aside class="sidebar">
             <div class="brand">
-                <div class="brand-icon">♫</div>
+                <div class="brand-icon" id="brandLogo">♫</div>
                 <div>
                     <div class="brand-name">VibeBox</div>
                     <div class="brand-sub" id="appSubtitle">Özel Müzik Alanı</div>
@@ -28,11 +27,11 @@
             </div>
             <nav class="side-nav">
                 <button class="side-link active" id="sideSongsBtn">🎵 <span id="navSongsLabel">Şarkılarım</span></button>
-                <button class="side-link" id="sideSpotifyBtn">➕ <span id="sideAddPlaylistLabel">Spotify Linki Ekle</span></button>
+                <button class="side-link" id="sideSpotifyBtn">➕ <span id="sideAddPlaylistLabel">Spotify Linki Kaydet</span></button>
             </nav>
             <div class="sidebar-card">
-                <p id="sidebarHint">Kendi MP3 dosyalarını veya Spotify playlist linkini ekleyip anında dinle.</p>
-                <button class="btn-primary full" id="sidebarQuickAddBtn">+ Playlist Ekle</button>
+                <p id="sidebarHint">Spotify linkini bir kez kaydet, tekrar tekrar şarkı eklemeden sitede çal.</p>
+                <button class="btn-primary full" id="sidebarQuickAddBtn">+ Spotify Linki Kaydet</button>
             </div>
         </aside>
 
@@ -41,32 +40,49 @@
                 <strong>VibeBox</strong>
                 <div class="search-wrap">
                     <span>🔍</span>
-                    <input type="search" id="searchInput" placeholder="Şarkı veya sanatçı ara...">
+                    <input type="search" id="searchInput" placeholder="Kayıtlı link veya şarkı ara...">
                 </div>
             </header>
 
             <main class="content-scroll">
                 <section class="hero-banner">
-                    <div class="hero-art">🎧</div>
+                    <div class="hero-art" id="heroArtIcon">🎧</div>
                     <div class="hero-info">
                         <h1 id="mySongsTitle">Şarkılarım</h1>
-                        <p id="mySongsDesc">Seçtiğin ve eklediğin tüm parçalar burada toplanır.</p>
+                        <p id="mySongsDesc">Kaydettiğin Spotify linkleri ve parçalar burada kalır.</p>
                         <div class="hero-actions">
-                            <button class="btn-primary" id="heroPlayAllBtn">▶ Tümünü Çal</button>
-                            <button class="btn-glass" id="quickAddPlaylistBtn">+ Spotify Playlist Linki</button>
+                            <button class="btn-primary" id="heroPlayAllBtn">▶ Seçileni Aç / Çal</button>
+                            <button class="btn-glass" id="quickAddPlaylistBtn">+ Spotify Linki Kaydet</button>
                         </div>
                     </div>
                 </section>
+
+                <div class="spotify-embed-box" id="spotifyEmbedBox">
+                    <div class="embed-header">
+                        <span id="embedStatusLabel">Spotify Oynatıcı Hazır</span>
+                        <a id="openExternalSpotifyLink" href="#" target="_blank" rel="noopener noreferrer">Spotify'da Aç ↗</a>
+                    </div>
+                    <iframe
+                        id="spotifyIframe"
+                        src=""
+                        width="100%"
+                        height="152"
+                        frameborder="0"
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
                 <div class="song-list" id="songList"></div>
             </main>
         </div>
 
         <footer class="player-bar">
             <div class="player-track">
-                <div class="mini-cover">🎵</div>
+                <div class="mini-cover" id="miniCoverIcon">🎵</div>
                 <div class="mini-meta">
                     <div class="mini-title" id="currentTitle">Şarkı seçilmedi</div>
-                    <div class="mini-artist" id="currentArtist">Listeden bir parça seç</div>
+                    <div class="mini-artist" id="currentArtist">Listeden bir Spotify linki seç</div>
                 </div>
             </div>
 
@@ -135,37 +151,38 @@
                 <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
                 <button class="lang-btn" data-lang="en">🇬🇧 English</button>
             </div>
-            <label class="field-lbl" id="lblAddAudio">Yeni Sesli Parça Ekle (MP3 Dosya Adı veya Link)</label>
-            <input type="text" id="newSongTitleInput" class="input-modern" placeholder="Şarkı adı">
-            <input type="text" id="newSongArtistInput" class="input-modern" placeholder="Sanatçı">
-            <input type="text" id="newSongUrlInput" class="input-modern" placeholder="sarki1.mp3 veya https://.../sarki.mp3">
-            <button class="btn-primary full" id="addCustomSongBtn">Şarkılarım'a Sesli Ekle</button>
-            <button class="btn-glass full" id="resetDemoSongsBtn">Varsayılan Listeyi Geri Yükle</button>
+            <label class="field-lbl" id="lblAddAudio">Hızlı Spotify Linki Kaydet</label>
+            <input type="text" id="newSongTitleInput" class="input-modern" placeholder="Liste veya şarkı adı (opsiyonel)">
+            <input type="text" id="newSongArtistInput" class="input-modern" placeholder="Not / sanatçı (opsiyonel)">
+            <input type="url" id="newSongUrlInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
+            <button class="btn-primary full" id="addCustomSongBtn">Spotify Linkini Kaydet</button>
+            <button class="btn-glass full" id="resetDemoSongsBtn">Varsayılan Linkleri Geri Yükle</button>
         </div>
     </aside>
 
     <div class="modal-overlay" id="spotifyModal">
         <div class="modal-box">
             <div class="drawer-head">
-                <h3 id="spotifyModalTitle">Spotify Playlist Linki Ekle</h3>
+                <h3 id="spotifyModalTitle">Spotify Linki Kaydet ve Çal</h3>
                 <button class="icon-close" id="closeSpotifyModalBtn">✕</button>
             </div>
             <p class="modal-sub" id="spotifyModalDesc">
-                Hesabına giriş yapmadan Spotify çalma listesi linkini yapıştır, parçaları seç ve Şarkılarım'a aktar.
+                Spotify playlist, albüm veya şarkı linkini yapıştır; sitede kalıcı olarak kaydedilsin ve oynatıcıda açılsın.
             </p>
             <div class="link-input-group">
+                <input type="text" id="spotifyCustomNameInput" class="input-modern" placeholder="İsim (ör. Akşam Listesi)">
                 <input type="url" id="spotifyLinkInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
-                <button class="btn-primary" id="loadPlaylistBtn">Getir</button>
+                <button class="btn-primary" id="saveSpotifyLinkBtn">Kaydet</button>
             </div>
-            <div class="track-picker" id="selectableTrackList"></div>
+            <p class="feedback-text" id="spotifyModalMsg"></p>
+            <div class="track-picker" id="savedSpotifyLinksList"></div>
             <div class="modal-actions">
-                <span id="selectedCountText">0</span>
-                <button class="btn-primary" id="transferTracksBtn">Şarkılarım'a Aktar</button>
+                <span id="selectedCountText">0 kayıt</span>
+                <button class="btn-primary" id="closeSpotifyModalDoneBtn">Tamam</button>
             </div>
         </div>
     </div>
 
-    <audio id="audioEngine" preload="metadata"></audio>
     <script src="app.js"></script>
 </body>
 </html>
