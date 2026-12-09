@@ -2,10 +2,23 @@ function initSplashIntro() {
     const splash = document.getElementById("splashScreen");
     if (!splash) return;
 
-    const hideSplash = () => splash.classList.add("hide");
+    let done = false;
+    const hideSplash = () => {
+        if (done) return;
+        done = true;
+        splash.classList.add("hide");
+        splash.style.opacity = "0";
+        splash.style.pointerEvents = "none";
+        setTimeout(() => {
+            splash.classList.add("gone");
+            splash.style.display = "none";
+        }, 450);
+    };
+
     splash.addEventListener("click", hideSplash);
-    window.addEventListener("load", () => setTimeout(hideSplash, 1700));
-    setTimeout(hideSplash, 2500);
+    splash.addEventListener("touchstart", hideSplash, { passive: true });
+    window.addEventListener("load", () => setTimeout(hideSplash, 1400));
+    setTimeout(hideSplash, 2000);
 }
 
 // Ortası (+) işaretli yakınlaştırma simgesi
@@ -306,8 +319,38 @@ function renderSongs(filter = "") {
     songListEl.innerHTML = "";
 
     filtered.forEach((song) => {
-        const realIdx = state.mySongs.findIndex
-        function addSpotifyLinkToStorage(rawUrl, customTitle, customArtist) {
+        const realIdx = state.mySongs.findIndex(item => item.id === song.id);
+        const isCurrent = realIdx === state.currentIndex;
+        const row = document.createElement("div");
+        row.className = `song-row ${isCurrent ? "active" : ""}`;
+        row.innerHTML = `
+            <div class="song-row-left">
+                <span class="song-icon-badge">${isCurrent && state.isActiveVisual ? "🟢" : "🎧"}</span>
+                <div style="min-width:0">
+                    <div class="song-title-text"><strong>${song.title}</strong></div>
+                    <div class="song-artist">${song.artist}</div>
+                </div>
+            </div>
+            <div class="song-row-actions">
+                <button type="button" class="zoom-detail-btn" title="${t.zoomDetailText}">${getZoomPlusIconSvg()}<span>${t.zoomDetailText}</span></button>
+                <span class="badge-pill">${isCurrent ? t.activeBadge : song.source}</span>
+            </div>
+        `;
+
+        row.addEventListener("click", () => {
+            loadSpotifyItem(realIdx, true, true);
+        });
+
+        row.querySelector(".zoom-detail-btn").addEventListener("click", (e) => {
+            e.stopPropagation();
+            openTrackDetailModal(realIdx);
+        });
+
+        songListEl.appendChild(row);
+    });
+}
+
+function addSpotifyLinkToStorage(rawUrl, customTitle, customArtist) {
     const t = i18n[state.lang];
     const parsed = parseSpotifyUrl(rawUrl);
     if (!parsed) {
@@ -378,7 +421,7 @@ document.getElementById("detailRewindBtn").addEventListener("click", () => {
 });
 
 document.getElementById("detailForwardBtn").addEventListener("click", () => {
-    const item = state.mySongs[state.detailIndex] || state.mySongs[state.currentIndex];
+    const item = state.mySongs[state.detailIndIndex] || state.mySongs[state.currentIndex];
     const maxSec = (item && item.durationSec) || 210;
     state.positionSec = Math.min(maxSec, state.positionSec + 10);
     syncScrubbers();
@@ -398,7 +441,7 @@ document.getElementById("detailNextBtn").addEventListener("click", () => {
 
 document.getElementById("detailToggleBtn").addEventListener("click", () => {
     loadSpotifyItem(state.detailIndex, true, false);
-    detailZoomArtEl.textContent = "🎶";
+       detailZoomArtEl.textContent = "🎶";
 });
 
 searchInput.addEventListener("input", (e) => renderSongs(e.target.value));
@@ -543,6 +586,7 @@ function applyLanguage() {
     renderSavedLinksModalList();
     loadSpotifyItem(state.currentIndex, state.isActiveVisual, false);
 }
+
 initSplashIntro();
 applyAccentColor(state.accentColor);
 applyLanguage();
