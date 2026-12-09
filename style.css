@@ -155,7 +155,6 @@ body {
 
 .song-row-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-/* Yakınlaştırma (+) Simgeli Buton */
 .zoom-detail-btn {
     border: 1px solid var(--border-subtle);
     background: rgba(255, 255, 255, 0.08);
@@ -364,4 +363,4 @@ body {
     }
     .m-nav-btn.active { color: var(--accent); }
     }
-    
+                
