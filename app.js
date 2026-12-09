@@ -60,21 +60,22 @@ function hexToAccentDim(hex) {
 const i18n = {
     tr: {
         appSubtitle: "Özel Müzik Alanı", navSongsLabel: "Şarkılarım", sideAddPlaylistLabel: "Spotify Linki Kaydet",
-        sidebarHint: "Spotify linkini bir kez kaydet, tekrar tekrar şarkı eklemeden sitede çal.",
+        sideSettingsLabel: "Ayarlar", sidebarHint: "Spotify linkini bir kez kaydet, tekrar tekrar şarkı eklemeden sitede çal.",
         sidebarQuickAddBtn: "+ Spotify Linki Kaydet", searchPlaceholder: "Kayıtlı link veya şarkı ara...",
         mySongsTitle: "Şarkılarım", mySongsDesc: "Kaydettiğin Spotify linkleri ve parçalar burada kalır.",
         heroPlayAllBtn: "▶ Seçileni Oynatıcıda Aç", quickAddPlaylistBtn: "+ Spotify Linki Kaydet",
         embedReady: "Spotify Oynatıcı Hazır", openOnSpotify: "Spotify'da Aç ↗",
         noSong: "Link seçilmedi", selectOrAdd: "Listeden bir Spotify linki seç", navAccountLabel: "Hesap",
-        mNavSongsLabel: "Şarkılarım", mNavAccountLabel: "Hesap",
+        mNavSongsLabel: "Şarkılarım", mNavSettingsLabel: "Ayarlar", mNavAccountLabel: "Hesap",
         zoomDetailText: "Yakınlaştır", activeBadge: "AKTİF", playRowBtn: "Çal",
         detailPrevLabel: "Geri Git", detailRewindLabel: "-10 sn", detailToggleLabel: "Aktif",
         detailForwardLabel: "+10 sn", detailNextLabel: "Geç", detailCloseDoneBtn: "Kapat",
-        accountTitle: "Hesap", tabProfile: "Profil", tabPassword: "Passwort", tabEdit: "Düzenleme",
+        detailContinueLabel: "Devam et",
+        accountTitle: "⚙️ Ayarlar", tabSettings: "⚙️ Ayarlar", tabProfile: "Profil", tabPassword: "Passwort",
         lblName: "Kullanıcı Adı", lblBio: "Profil Notu", saveProfileBtn: "Profili Kaydet",
         profileSaved: "Profil kaydedildi.", lblCurrentPass: "Mevcut Passwort", lblNewPass: "Yeni Passwort",
-        savePassBtn: "Passwort Güncelle", passUpdated: "Passwort güncellendi.", lblThemeColor: "Tema Rengi",
-        lblLang: "Dil Seçimi", lblAddAudio: "Hızlı Spotify Linki Kaydet", addCustomSongBtn: "Spotify Linkini Kaydet",
+        savePassBtn: "Passwort Güncelle", passUpdated: "Passwort güncellendi.", lblThemeColor: "🎨 Renkler",
+        lblLang: "🌐 Diller", lblAddAudio: "Hızlı Spotify Linki Kaydet", addCustomSongBtn: "Spotify Linkini Kaydet",
         resetDemoSongsBtn: "Varsayılan Linkleri Geri Yükle", spotifyModalTitle: "Spotify Linki Kaydet ve Çal",
         spotifyModalDesc: "Spotify playlist, albüm veya şarkı linkini yapıştır; sitede kalıcı olarak kaydedilsin ve oynatıcıda açılsın.",
         saveSpotifyLinkBtn: "Kaydet", closeSpotifyModalDoneBtn: "Tamam",
@@ -84,21 +85,22 @@ const i18n = {
     },
     de: {
         appSubtitle: "Persönlicher Musikbereich", navSongsLabel: "Meine Songs", sideAddPlaylistLabel: "Spotify-Link speichern",
-        sidebarHint: "Spotify-Link einmal speichern und ohne ständiges Hinzufügen abspielen.",
+        sideSettingsLabel: "Einstellungen", sidebarHint: "Spotify-Link einmal speichern und ohne ständiges Hinzufügen abspielen.",
         sidebarQuickAddBtn: "+ Spotify-Link speichern", searchPlaceholder: "Gespeicherte Links suchen...",
         mySongsTitle: "Meine Songs", mySongsDesc: "Deine gespeicherten Spotify-Links bleiben hier erhalten.",
         heroPlayAllBtn: "▶ Im Player öffnen", quickAddPlaylistBtn: "+ Spotify-Link speichern",
         embedReady: "Spotify-Player bereit", openOnSpotify: "In Spotify öffnen ↗",
         noSong: "Kein Link ausgewählt", selectOrAdd: "Wähle einen Spotify-Link aus der Liste", navAccountLabel: "Konto",
-        mNavSongsLabel: "Songs", mNavAccountLabel: "Konto",
+        mNavSongsLabel: "Songs", mNavSettingsLabel: "Einstellungen", mNavAccountLabel: "Konto",
         zoomDetailText: "Zoom", activeBadge: "AKTIV", playRowBtn: "Abspielen",
         detailPrevLabel: "Zurück", detailRewindLabel: "-10 Sek.", detailToggleLabel: "Aktiv",
         detailForwardLabel: "+10 Sek.", detailNextLabel: "Weiter", detailCloseDoneBtn: "Schließen",
-        accountTitle: "Konto", tabProfile: "Profil", tabPassword: "Passwort", tabEdit: "Bearbeiten",
+        detailContinueLabel: "Weiter",
+        accountTitle: "⚙️ Einstellungen", tabSettings: "⚙️ Einstellungen", tabProfile: "Profil", tabPassword: "Passwort",
         lblName: "Benutzername", lblBio: "Profilnotiz", saveProfileBtn: "Profil speichern",
         profileSaved: "Profil gespeichert.", lblCurrentPass: "Aktuelles Passwort", lblNewPass: "Neues Passwort",
-        savePassBtn: "Passwort aktualisieren", passUpdated: "Passwort wurde aktualisiert.", lblThemeColor: "Akzentfarbe",
-        lblLang: "Sprachauswahl", lblAddAudio: "Spotify-Link schnell speichern", addCustomSongBtn: "Spotify-Link speichern",
+        savePassBtn: "Passwort aktualisieren", passUpdated: "Passwort wurde aktualisiert.", lblThemeColor: "🎨 Farben",
+        lblLang: "🌐 Sprachen", lblAddAudio: "Spotify-Link schnell speichern", addCustomSongBtn: "Spotify-Link speichern",
         resetDemoSongsBtn: "Standardlinks wiederherstellen", spotifyModalTitle: "Spotify-Link speichern & abspielen",
         spotifyModalDesc: "Füge einen Spotify-Playlist-, Album- oder Track-Link ein, um ihn dauerhaft zu speichern.",
         saveSpotifyLinkBtn: "Speichern", closeSpotifyModalDoneBtn: "Fertig",
@@ -108,21 +110,22 @@ const i18n = {
     },
     en: {
         appSubtitle: "Personal Music Space", navSongsLabel: "My Songs", sideAddPlaylistLabel: "Save Spotify Link",
-        sidebarHint: "Save a Spotify link once and play right on the site without adding tracks one by one.",
+        sideSettingsLabel: "Settings", sidebarHint: "Save a Spotify link once and play right on the site without adding tracks one by one.",
         sidebarQuickAddBtn: "+ Save Spotify Link", searchPlaceholder: "Search saved links...",
         mySongsTitle: "My Songs", mySongsDesc: "Your saved Spotify links stay here automatically.",
         heroPlayAllBtn: "▶ Open in Player", quickAddPlaylistBtn: "+ Save Spotify Link",
         embedReady: "Spotify Player Ready", openOnSpotify: "Open in Spotify ↗",
         noSong: "No link selected", selectOrAdd: "Pick a Spotify link from the list", navAccountLabel: "Account",
-        mNavSongsLabel: "My Songs", mNavAccountLabel: "Account",
+        mNavSongsLabel: "My Songs", mNavSettingsLabel: "Settings", mNavAccountLabel: "Account",
         zoomDetailText: "Zoom", activeBadge: "ACTIVE", playRowBtn: "Play",
         detailPrevLabel: "Previous", detailRewindLabel: "-10s", detailToggleLabel: "Active",
         detailForwardLabel: "+10s", detailNextLabel: "Next", detailCloseDoneBtn: "Close",
-        accountTitle: "Account", tabProfile: "Profile", tabPassword: "Passwort", tabEdit: "Edit",
+        detailContinueLabel: "Continue",
+        accountTitle: "⚙️ Settings", tabSettings: "⚙️ Settings", tabProfile: "Profile", tabPassword: "Passwort",
         lblName: "Username", lblBio: "Profile Bio", saveProfileBtn: "Save Profile",
         profileSaved: "Profile saved.", lblCurrentPass: "Current Passwort", lblNewPass: "New Passwort",
-        savePassBtn: "Update Passwort", passUpdated: "Passwort updated.", lblThemeColor: "Theme Color",
-        lblLang: "Language", lblAddAudio: "Quick Save Spotify Link", addCustomSongBtn: "Save Spotify Link",
+        savePassBtn: "Update Passwort", passUpdated: "Passwort updated.", lblThemeColor: "🎨 Colors",
+        lblLang: "🌐 Languages", lblAddAudio: "Quick Save Spotify Link", addCustomSongBtn: "Save Spotify Link",
         resetDemoSongsBtn: "Restore Default Links", spotifyModalTitle: "Save & Play Spotify Link",
         spotifyModalDesc: "Paste a Spotify playlist, album, or track link to save it on the site and play it.",
         saveSpotifyLinkBtn: "Save", closeSpotifyModalDoneBtn: "Done",
@@ -288,11 +291,7 @@ function openTrackDetailModal(index) {
     const item = state.mySongs[index];
     if (!item) return;
 
-    if (state.currentIndex !== index) {
-        loadSpotifyItem(index, true, true);
-    }
     state.detailIndex = index;
-
     const parsed = parseSpotifyUrl(item.url);
     detailTypeBadgeEl.textContent = parsed ? parsed.type.toUpperCase() : item.source;
     detailTitleEl.textContent = item.title;
@@ -300,7 +299,7 @@ function openTrackDetailModal(index) {
     detailUrlTextEl.textContent = item.url || "";
     detailSpotifyExtLink.href = parsed ? parsed.externalUrl : (item.url || "#");
     detailSpotifyExtLink.textContent = t.openOnSpotify;
-    detailZoomArtEl.textContent = state.isActiveVisual ? "🎶" : "💿";
+    detailZoomArtEl.textContent = state.isActiveVisual && state.currentIndex === index ? "🎶" : "💿";
 
     syncScrubbers();
     detailModal.classList.add("open");
@@ -406,6 +405,11 @@ seekBar.addEventListener("input", (e) => {
 
 document.getElementById("closeDetailModalBtn").addEventListener("click", closeTrackDetailModal);
 document.getElementById("detailCloseDoneBtn").addEventListener("click", closeTrackDetailModal);
+document.getElementById("detailContinueBtn").addEventListener("click", () => {
+    if (!state.mySongs.length) return;
+    loadSpotifyItem(state.detailIndex, true, false);
+    closeTrackDetailModal();
+});
 detailModal.addEventListener("click", (e) => {
     if (e.target === detailModal) closeTrackDetailModal();
 });
@@ -421,7 +425,7 @@ document.getElementById("detailRewindBtn").addEventListener("click", () => {
 });
 
 document.getElementById("detailForwardBtn").addEventListener("click", () => {
-    const item = state.mySongs[state.detailIndIndex] || state.mySongs[state.currentIndex];
+    const item = state.mySongs[state.detailIndex] || state.mySongs[state.currentIndex];
     const maxSec = (item && item.durationSec) || 210;
     state.positionSec = Math.min(maxSec, state.positionSec + 10);
     syncScrubbers();
@@ -441,28 +445,40 @@ document.getElementById("detailNextBtn").addEventListener("click", () => {
 
 document.getElementById("detailToggleBtn").addEventListener("click", () => {
     loadSpotifyItem(state.detailIndex, true, false);
-       detailZoomArtEl.textContent = "🎶";
+    detailZoomArtEl.textContent = "🎶";
 });
 
 searchInput.addEventListener("input", (e) => renderSongs(e.target.value));
 
 const accountDrawer = document.getElementById("accountDrawer");
 const accountBackdrop = document.getElementById("accountBackdrop");
-const openAccount = () => { accountDrawer.classList.add("open"); accountBackdrop.classList.add("open"); };
-const closeAccount = () => { accountDrawer.classList.remove("open"); accountBackdrop.classList.remove("open"); };
 
-document.getElementById("openAccountBtn").addEventListener("click", openAccount);
-document.getElementById("mobileAccountBtn").addEventListener("click", openAccount);
+function switchDrawerTab(tabName) {
+    document.querySelectorAll(".seg-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
+    document.querySelectorAll(".tab-view").forEach(v => v.classList.toggle("active", v.id === tabName));
+}
+
+const openDrawerWithTab = (tabName) => {
+    switchDrawerTab(tabName);
+    accountDrawer.classList.add("open");
+    accountBackdrop.classList.add("open");
+};
+
+const closeAccount = () => {
+    accountDrawer.classList.remove("open");
+    accountBackdrop.classList.remove("open");
+};
+
+document.getElementById("openAccountBtn").addEventListener("click", () => openDrawerWithTab("profileTab"));
+document.getElementById("mobileAccountBtn").addEventListener("click", () => openDrawerWithTab("profileTab"));
+document.getElementById("sideSettingsBtn").addEventListener("click", () => openDrawerWithTab("settingsTab"));
+document.getElementById("topbarSettingsBtn").addEventListener("click", () => openDrawerWithTab("settingsTab"));
+document.getElementById("mobileSettingsBtn").addEventListener("click", () => openDrawerWithTab("settingsTab"));
 document.getElementById("closeAccountBtn").addEventListener("click", closeAccount);
 accountBackdrop.addEventListener("click", closeAccount);
 
 document.querySelectorAll(".seg-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-        document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
-    });
+    btn.addEventListener("click", () => switchDrawerTab(btn.dataset.tab));
 });
 
 document.querySelectorAll(".swatch-btn").forEach(btn => {
@@ -590,4 +606,4 @@ function applyLanguage() {
 initSplashIntro();
 applyAccentColor(state.accentColor);
 applyLanguage();
-        
+                                                                          
