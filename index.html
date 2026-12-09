@@ -26,12 +26,13 @@
                 </div>
             </div>
             <nav class="side-nav">
-                <button class="side-link active" id="sideSongsBtn">🎵 <span id="navSongsLabel">Şarkılarım</span></button>
-                <button class="side-link" id="sideSpotifyBtn">➕ <span id="sideAddPlaylistLabel">Spotify Linki Kaydet</span></button>
+                <button type="button" class="side-link active" id="sideSongsBtn">🎵 <span id="navSongsLabel">Şarkılarım</span></button>
+                <button type="button" class="side-link" id="sideSpotifyBtn">➕ <span id="sideAddPlaylistLabel">Spotify Linki Kaydet</span></button>
+                <button type="button" class="side-link" id="sideSettingsBtn">⚙️ <span id="sideSettingsLabel">Ayarlar</span></button>
             </nav>
             <div class="sidebar-card">
                 <p id="sidebarHint">Spotify linkini bir kez kaydet, tekrar tekrar şarkı eklemeden sitede çal.</p>
-                <button class="btn-primary full" id="sidebarQuickAddBtn">+ Spotify Linki Kaydet</button>
+                <button type="button" class="btn-primary full" id="sidebarQuickAddBtn">+ Spotify Linki Kaydet</button>
             </div>
         </aside>
 
@@ -42,6 +43,7 @@
                     <span>🔍</span>
                     <input type="search" id="searchInput" placeholder="Kayıtlı link veya şarkı ara...">
                 </div>
+                <button type="button" class="icon-gear-btn" id="topbarSettingsBtn" title="Ayarlar">⚙️</button>
             </header>
 
             <main class="content-scroll">
@@ -51,8 +53,8 @@
                         <h1 id="mySongsTitle">Şarkılarım</h1>
                         <p id="mySongsDesc">Kaydettiğin Spotify linkleri ve parçalar burada kalır.</p>
                         <div class="hero-actions">
-                            <button class="btn-primary" id="heroPlayAllBtn">▶ Seçileni Oynatıcıda Aç</button>
-                            <button class="btn-glass" id="quickAddPlaylistBtn">+ Spotify Linki Kaydet</button>
+                            <button type="button" class="btn-primary" id="heroPlayAllBtn">▶ Seçileni Oynatıcıda Aç</button>
+                            <button type="button" class="btn-glass" id="quickAddPlaylistBtn">+ Spotify Linki Kaydet</button>
                         </div>
                     </div>
                 </section>
@@ -88,9 +90,9 @@
 
             <div class="player-center">
                 <div class="player-buttons">
-                    <button class="ctrl-btn" id="prevBtn" title="Önceki">⏮</button>
-                    <button class="play-btn" id="playBtn" title="Çal / Aktif Yap">▶</button>
-                    <button class="ctrl-btn" id="nextBtn" title="Sonraki">⏭</button>
+                    <button type="button" class="ctrl-btn" id="prevBtn" title="Önceki">⏮</button>
+                    <button type="button" class="play-btn" id="playBtn" title="Çal / Aktif Yap">▶</button>
+                    <button type="button" class="ctrl-btn" id="nextBtn" title="Sonraki">⏭</button>
                 </div>
                 <div class="progress-line">
                     <span id="timeCurrent">0:00</span>
@@ -100,7 +102,7 @@
             </div>
 
             <div class="player-right">
-                <button class="account-pill" id="openAccountBtn">
+                <button type="button" class="account-pill" id="openAccountBtn">
                     <span id="navAvatar">😎</span>
                     <span id="navAccountLabel">Hesap</span>
                 </button>
@@ -108,13 +110,14 @@
         </footer>
 
         <nav class="mobile-nav">
-            <button class="m-nav-btn" id="mobileAddBtn">➕ Spotify</button>
-            <button class="m-nav-btn active" id="mobileSongsBtn">🎵 <span id="mNavSongsLabel">Şarkılarım</span></button>
-            <button class="m-nav-btn" id="mobileAccountBtn">👤 <span id="mNavAccountLabel">Hesap</span></button>
+            <button type="button" class="m-nav-btn active" id="mobileSongsBtn">🎵 <span id="mNavSongsLabel">Şarkılarım</span></button>
+            <button type="button" class="m-nav-btn" id="mobileAddBtn">➕ Spotify</button>
+            <button type="button" class="m-nav-btn" id="mobileSettingsBtn">⚙️ <span id="mNavSettingsLabel">Ayarlar</span></button>
+            <button type="button" class="m-nav-btn" id="mobileAccountBtn">👤 <span id="mNavAccountLabel">Hesap</span></button>
         </nav>
     </div>
 
-    <!-- Şarkı Detay ve Kontrol Penceresi -->
+    <!-- Şarkı Detay ve Kontrol Penceresi (Zoom) -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal-box detail-modal-box">
             <div class="drawer-head">
@@ -122,7 +125,7 @@
                     <span class="detail-badge" id="detailTypeBadge">DETAY</span>
                     <h3 id="detailTitle">Parça Detayı</h3>
                 </div>
-                <button class="icon-close" id="closeDetailModalBtn">✕</button>
+                <button type="button" class="icon-close" id="closeDetailModalBtn">✕</button>
             </div>
 
             <div class="detail-hero-card">
@@ -142,16 +145,19 @@
             </div>
 
             <div class="detail-controls-grid">
-                <button class="btn-glass" id="detailPrevBtn">⏮ <span id="detailPrevLabel">Geri Git</span></button>
-                <button class="btn-glass" id="detailRewindBtn">⏪ <span id="detailRewindLabel">-10 sn</span></button>
-                <button class="btn-primary" id="detailToggleBtn">▶ <span id="detailToggleLabel">Aktif</span></button>
-                <button class="btn-glass" id="detailForwardBtn"><span id="detailForwardLabel">+10 sn</span> ⏩</button>
-                <button class="btn-glass" id="detailNextBtn"><span id="detailNextLabel">Geç</span> ⏭</button>
+                <button type="button" class="btn-glass" id="detailPrevBtn">⏮ <span id="detailPrevLabel">Geri Git</span></button>
+                <button type="button" class="btn-glass" id="detailRewindBtn">⏪ <span id="detailRewindLabel">-10 sn</span></button>
+                <button type="button" class="btn-glass" id="detailToggleBtn">🔊 <span id="detailToggleLabel">Aktif</span></button>
+                <button type="button" class="btn-glass" id="detailForwardBtn"><span id="detailForwardLabel">+10 sn</span> ⏩</button>
+                <button type="button" class="btn-glass" id="detailNextBtn"><span id="detailNextLabel">Geç</span> ⏭</button>
             </div>
 
             <div class="modal-actions detail-footer-actions">
                 <a id="detailSpotifyExtLink" class="btn-glass link-btn" href="#" target="_blank" rel="noopener noreferrer">Spotify'da Aç ↗</a>
-                <button class="btn-primary" id="detailCloseDoneBtn">Kapat</button>
+                <div class="detail-right-actions">
+                    <button type="button" class="btn-glass" id="detailCloseDoneBtn">Kapat</button>
+                    <button type="button" class="btn-primary" id="detailContinueBtn">▶ <span id="detailContinueLabel">Devam et</span></button>
+                </div>
             </div>
         </div>
     </div>
@@ -160,21 +166,54 @@
     <div class="drawer-backdrop" id="accountBackdrop"></div>
     <aside class="account-drawer" id="accountDrawer">
         <div class="drawer-head">
-            <h2 id="accountTitle">Hesap</h2>
-            <button class="icon-close" id="closeAccountBtn">✕</button>
+            <h2 id="accountTitle">⚙️ Ayarlar</h2>
+            <button type="button" class="icon-close" id="closeAccountBtn">✕</button>
         </div>
         <div class="segmented-tabs">
-            <button class="seg-btn active" data-tab="profileTab" id="tabProfile">Profil</button>
-            <button class="seg-btn" data-tab="passwordTab" id="tabPassword">Passwort</button>
-            <button class="seg-btn" data-tab="editTab" id="tabEdit">Düzenleme</button>
+            <button type="button" class="seg-btn active" data-tab="settingsTab" id="tabSettings">⚙️ Ayarlar</button>
+            <button type="button" class="seg-btn" data-tab="profileTab" id="tabProfile">Profil</button>
+            <button type="button" class="seg-btn" data-tab="passwordTab" id="tabPassword">Passwort</button>
         </div>
 
-        <div class="tab-view active" id="profileTab">
+        <!-- Ayarlar Sekmesi: Diller ve Renkler -->
+        <div class="tab-view active" id="settingsTab">
+            <div class="settings-section-card">
+                <label class="field-lbl" id="lblLang">🌐 Diller</label>
+                <div class="lang-grid">
+                    <button type="button" class="lang-btn active" data-lang="tr">🇹🇷 Türkçe</button>
+                    <button type="button" class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
+                    <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+                </div>
+            </div>
+
+            <div class="settings-section-card">
+                <label class="field-lbl" id="lblThemeColor">🎨 Renkler</label>
+                <div class="color-swatches">
+                    <button type="button" class="swatch-btn active" data-color="#1ed760" style="--swatch:#1ed760" title="Yeşil"></button>
+                    <button type="button" class="swatch-btn" data-color="#a855f7" style="--swatch:#a855f7" title="Mor"></button>
+                    <button type="button" class="swatch-btn" data-color="#38bdf8" style="--swatch:#38bdf8" title="Mavi"></button>
+                    <button type="button" class="swatch-btn" data-color="#fb923c" style="--swatch:#fb923c" title="Turuncu"></button>
+                    <button type="button" class="swatch-btn" data-color="#f43f5e" style="--swatch:#f43f5e" title="Pembe"></button>
+                    <input type="color" id="customColorPicker" class="color-picker-input" value="#1ed760" title="Özel Renk Seç">
+                </div>
+            </div>
+
+            <div class="settings-section-card">
+                <label class="field-lbl" id="lblAddAudio">Hızlı Spotify Linki Kaydet</label>
+                <input type="text" id="newSongTitleInput" class="input-modern" placeholder="Liste veya şarkı adı (opsiyonel)">
+                <input type="text" id="newSongArtistInput" class="input-modern" placeholder="Not / sanatçı (opsiyonel)">
+                <input type="url" id="newSongUrlInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
+                <button type="button" class="btn-primary full" id="addCustomSongBtn">Spotify Linkini Kaydet</button>
+                <button type="button" class="btn-glass full" id="resetDemoSongsBtn">Varsayılan Linkleri Geri Yükle</button>
+            </div>
+        </div>
+
+        <div class="tab-view" id="profileTab">
             <label class="field-lbl" id="lblName">Kullanıcı Adı</label>
             <input type="text" id="profileNameInput" class="input-modern" value="Kaan">
             <label class="field-lbl" id="lblBio">Profil Notu</label>
             <input type="text" id="profileBioInput" class="input-modern" value="Müzik sever • Spotify Listesi">
-            <button class="btn-primary full" id="saveProfileBtn">Profili Kaydet</button>
+            <button type="button" class="btn-primary full" id="saveProfileBtn">Profili Kaydet</button>
             <p class="feedback-text" id="profileStatusMsg"></p>
         </div>
 
@@ -183,34 +222,8 @@
             <input type="password" id="currentPassInput" class="input-modern" placeholder="••••••••">
             <label class="field-lbl" id="lblNewPass">Yeni Passwort</label>
             <input type="password" id="newPassInput" class="input-modern" placeholder="••••••••">
-            <button class="btn-primary full" id="savePassBtn">Passwort Güncelle</button>
+            <button type="button" class="btn-primary full" id="savePassBtn">Passwort Güncelle</button>
             <p class="feedback-text" id="passStatusMsg"></p>
-        </div>
-
-        <div class="tab-view" id="editTab">
-            <label class="field-lbl" id="lblThemeColor">Tema Rengi</label>
-            <div class="color-swatches">
-                <button type="button" class="swatch-btn active" data-color="#1ed760" style="--swatch:#1ed760" title="Yeşil"></button>
-                <button type="button" class="swatch-btn" data-color="#a855f7" style="--swatch:#a855f7" title="Mor"></button>
-                <button type="button" class="swatch-btn" data-color="#38bdf8" style="--swatch:#38bdf8" title="Mavi"></button>
-                <button type="button" class="swatch-btn" data-color="#fb923c" style="--swatch:#fb923c" title="Turuncu"></button>
-                <button type="button" class="swatch-btn" data-color="#f43f5e" style="--swatch:#f43f5e" title="Pembe"></button>
-                <input type="color" id="customColorPicker" class="color-picker-input" value="#1ed760" title="Özel Renk Seç">
-            </div>
-
-            <label class="field-lbl" id="lblLang">Dil Seçimi</label>
-            <div class="lang-grid">
-                <button class="lang-btn active" data-lang="tr">🇹🇷 Türkçe</button>
-                <button class="lang-btn" data-lang="de">🇩🇪 Deutsch</button>
-                <button class="lang-btn" data-lang="en">🇬🇧 English</button>
-            </div>
-
-            <label class="field-lbl" id="lblAddAudio">Hızlı Spotify Linki Kaydet</label>
-            <input type="text" id="newSongTitleInput" class="input-modern" placeholder="Liste veya şarkı adı (opsiyonel)">
-            <input type="text" id="newSongArtistInput" class="input-modern" placeholder="Not / sanatçı (opsiyonel)">
-            <input type="url" id="newSongUrlInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
-            <button class="btn-primary full" id="addCustomSongBtn">Spotify Linkini Kaydet</button>
-            <button class="btn-glass full" id="resetDemoSongsBtn">Varsayılan Linkleri Geri Yükle</button>
         </div>
     </aside>
 
@@ -219,7 +232,7 @@
         <div class="modal-box">
             <div class="drawer-head">
                 <h3 id="spotifyModalTitle">Spotify Linki Kaydet ve Çal</h3>
-                <button class="icon-close" id="closeSpotifyModalBtn">✕</button>
+                <button type="button" class="icon-close" id="closeSpotifyModalBtn">✕</button>
             </div>
             <p class="modal-sub" id="spotifyModalDesc">
                 Spotify playlist, albüm veya şarkı linkini yapıştır; sitede kalıcı olarak kaydedilsin ve oynatıcıda açılsın.
@@ -227,13 +240,13 @@
             <div class="link-input-group">
                 <input type="text" id="spotifyCustomNameInput" class="input-modern" placeholder="İsim (ör. Akşam Listesi)">
                 <input type="url" id="spotifyLinkInput" class="input-modern" placeholder="https://open.spotify.com/playlist/...">
-                <button class="btn-primary" id="saveSpotifyLinkBtn">Kaydet</button>
+                <button type="button" class="btn-primary" id="saveSpotifyLinkBtn">Kaydet</button>
             </div>
             <p class="feedback-text" id="spotifyModalMsg"></p>
             <div class="track-picker" id="savedSpotifyLinksList"></div>
             <div class="modal-actions">
                 <span id="selectedCountText">0 kayıt</span>
-                <button class="btn-primary" id="closeSpotifyModalDoneBtn">Tamam</button>
+                <button type="button" class="btn-primary" id="closeSpotifyModalDoneBtn">Tamam</button>
             </div>
         </div>
     </div>
@@ -241,4 +254,4 @@
     <script src="app.js"></script>
 </body>
     </html>
-                
+                    
