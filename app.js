@@ -1,108 +1,175 @@
-// Uygulama başlamadan önce "Made by Anonke" geçiş ekranını kapatır
 function initSplashIntro() {
     const splash = document.getElementById("splashScreen");
     if (!splash) return;
 
-    const hideSplash = () => {
-        splash.classList.add("hide");
-    };
-
+    const hideSplash = () => splash.classList.add("hide");
     splash.addEventListener("click", hideSplash);
-    window.addEventListener("load", () => {
-        setTimeout(hideSplash, 1800);
-    });
-    setTimeout(hideSplash, 2600);
+    window.addEventListener("load", () => setTimeout(hideSplash, 1700));
+    setTimeout(hideSplash, 2500);
+}
+
+// Spotify linkini (playlist, track, album) embed URL'sine çevirir
+function parseSpotifyUrl(rawUrl) {
+    if (!rawUrl) return null;
+    const clean = rawUrl.trim();
+    const match = clean.match(/open\.spotify\.com\/(?:intl-[a-z]{2}\/)?(playlist|track|album|episode)\/([a-zA-Z0-9]+)/i);
+    if (!match) return null;
+    const type = match[1].toLowerCase();
+    const id = match[2];
+    return {
+        type,
+        id,
+        embedUrl: `https://open.spotify.com/embed/${type}/${id}?utm_source=generator&theme=0`,
+        externalUrl: `https://open.spotify.com/${type}/${id}`
+    };
 }
 
 const i18n = {
     tr: {
-        appSubtitle: "Özel Müzik Alanı", navSongsLabel: "Şarkılarım", sideAddPlaylistLabel: "Spotify Linki Ekle",
-        sidebarHint: "Kendi MP3 dosyalarını veya Spotify playlist linkini ekleyip anında dinle.",
-        sidebarQuickAddBtn: "+ Playlist Ekle", searchPlaceholder: "Şarkı veya sanatçı ara...",
-        mySongsTitle: "Şarkılarım", mySongsDesc: "Seçtiğin ve eklediğin tüm parçalar burada toplanır.",
-        heroPlayAllBtn: "▶ Tümünü Çal", quickAddPlaylistBtn: "+ Spotify Playlist Linki",
-        noSong: "Şarkı seçilmedi", selectOrAdd: "Listeden bir parça seç", navAccountLabel: "Hesap",
+        appSubtitle: "Özel Müzik Alanı", navSongsLabel: "Şarkılarım", sideAddPlaylistLabel: "Spotify Linki Kaydet",
+        sidebarHint: "Spotify linkini bir kez kaydet, tekrar tekrar şarkı eklemeden sitede çal.",
+        sidebarQuickAddBtn: "+ Spotify Linki Kaydet", searchPlaceholder: "Kayıtlı link veya şarkı ara...",
+        mySongsTitle: "Şarkılarım", mySongsDesc: "Kaydettiğin Spotify linkleri ve parçalar burada kalır.",
+        heroPlayAllBtn: "▶ Seçileni Oynatıcıda Aç", quickAddPlaylistBtn: "+ Spotify Linki Kaydet",
+        noSong: "Link seçilmedi", selectOrAdd: "Listeden bir Spotify linki seç", navAccountLabel: "Hesap",
         accountTitle: "Hesap", tabProfile: "Profil", tabPassword: "Passwort", tabEdit: "Düzenleme",
         lblName: "Kullanıcı Adı", lblBio: "Profil Notu", saveProfileBtn: "Profili Kaydet",
         profileSaved: "Profil kaydedildi.", lblCurrentPass: "Mevcut Passwort", lblNewPass: "Yeni Passwort",
         savePassBtn: "Passwort Güncelle", passUpdated: "Passwort güncellendi.", lblLang: "Dil Seçimi",
-        lblAddAudio: "Yeni Sesli Parça Ekle (MP3 Dosya Adı veya Link)", addCustomSongBtn: "Şarkılarım'a Sesli Ekle",
-        resetDemoSongsBtn: "Varsayılan Listeyi Geri Yükle", spotifyModalTitle: "Spotify Playlist Linki Ekle",
-        spotifyModalDesc: "Hesabına giriş yapmadan Spotify çalma listesi linkini yapıştır, parçaları seç ve Şarkılarım'a aktar.",
-        transferTracksBtn: "Şarkılarım'a Aktar"
+        lblAddAudio: "Hızlı Spotify Linki Kaydet", addCustomSongBtn: "Spotify Linkini Kaydet",
+        resetDemoSongsBtn: "Varsayılan Linkleri Geri Yükle", spotifyModalTitle: "Spotify Linki Kaydet ve Çal",
+        spotifyModalDesc: "Spotify playlist, albüm veya şarkı linkini yapıştır; sitede kalıcı olarak kaydedilsin ve oynatıcıda açılsın.",
+        saveSpotifyLinkBtn: "Kaydet", closeSpotifyModalDoneBtn: "Tamam",
+        invalidSpotify: "Geçerli bir open.spotify.com (playlist/track/album) linki gir.",
+        savedSpotify: "Spotify linki kaydedildi ve oynatıcıya yüklendi."
     },
     de: {
-        appSubtitle: "Persönlicher Musikbereich", navSongsLabel: "Meine Songs", sideAddPlaylistLabel: "Spotify-Link hinzufügen",
-        sidebarHint: "Eigene MP3-Dateien oder einen Spotify-Playlist-Link hinzufügen und sofort hören.",
-        sidebarQuickAddBtn: "+ Playlist hinzufügen", searchPlaceholder: "Song oder Künstler suchen...",
-        mySongsTitle: "Meine Songs", mySongsDesc: "Alle ausgewählten und hinzugefügten Titel erscheinen hier.",
-        heroPlayAllBtn: "▶ Alle abspielen", quickAddPlaylistBtn: "+ Spotify-Playlist-Link",
-        noSong: "Kein Song ausgewählt", selectOrAdd: "Wähle einen Titel aus der Liste", navAccountLabel: "Konto",
+        appSubtitle: "Persönlicher Musikbereich", navSongsLabel: "Meine Songs", sideAddPlaylistLabel: "Spotify-Link speichern",
+        sidebarHint: "Spotify-Link einmal speichern und ohne ständiges Hinzufügen abspielen.",
+        sidebarQuickAddBtn: "+ Spotify-Link speichern", searchPlaceholder: "Gespeicherte Links suchen...",
+        mySongsTitle: "Meine Songs", mySongsDesc: "Deine gespeicherten Spotify-Links bleiben hier erhalten.",
+        heroPlayAllBtn: "▶ Im Player öffnen", quickAddPlaylistBtn: "+ Spotify-Link speichern",
+        noSong: "Kein Link ausgewählt", selectOrAdd: "Wähle einen Spotify-Link aus der Liste", navAccountLabel: "Konto",
         accountTitle: "Konto", tabProfile: "Profil", tabPassword: "Passwort", tabEdit: "Bearbeiten",
         lblName: "Benutzername", lblBio: "Profilnotiz", saveProfileBtn: "Profil speichern",
         profileSaved: "Profil gespeichert.", lblCurrentPass: "Aktuelles Passwort", lblNewPass: "Neues Passwort",
         savePassBtn: "Passwort aktualisieren", passUpdated: "Passwort wurde aktualisiert.", lblLang: "Sprachauswahl",
-        lblAddAudio: "Neuen Audio-Titel hinzufügen (MP3-Datei oder Link)", addCustomSongBtn: "Als Audio zu Meine Songs",
-        resetDemoSongsBtn: "Standardliste wiederherstellen", spotifyModalTitle: "Spotify-Playlist-Link hinzufügen",
-        spotifyModalDesc: "Spotify-Playlist-Link ohne Anmeldung einfügen, Titel auswählen und übertragen.",
-        transferTracksBtn: "Zu Meine Songs"
+        lblAddAudio: "Spotify-Link schnell speichern", addCustomSongBtn: "Spotify-Link speichern",
+        resetDemoSongsBtn: "Standardlinks wiederherstellen", spotifyModalTitle: "Spotify-Link speichern & abspielen",
+        spotifyModalDesc: "Füge einen Spotify-Playlist-, Album- oder Track-Link ein, um ihn dauerhaft zu speichern.",
+        saveSpotifyLinkBtn: "Speichern", closeSpotifyModalDoneBtn: "Fertig",
+        invalidSpotify: "Bitte einen gültigen open.spotify.com Link eingeben.",
+        savedSpotify: "Spotify-Link gespeichert und geladen."
     },
     en: {
-        appSubtitle: "Personal Music Space", navSongsLabel: "My Songs", sideAddPlaylistLabel: "Add Spotify Link",
-        sidebarHint: "Add your own MP3 files or a Spotify playlist link and play instantly.",
-        sidebarQuickAddBtn: "+ Add Playlist", searchPlaceholder: "Search song or artist...",
-        mySongsTitle: "My Songs", mySongsDesc: "All your selected and added tracks are collected here.",
-        heroPlayAllBtn: "▶ Play All", quickAddPlaylistBtn: "+ Spotify Playlist Link",
-        noSong: "No track selected", selectOrAdd: "Pick a track from the list", navAccountLabel: "Account",
+        appSubtitle: "Personal Music Space", navSongsLabel: "My Songs", sideAddPlaylistLabel: "Save Spotify Link",
+        sidebarHint: "Save a Spotify link once and play right on the site without adding tracks one by one.",
+        sidebarQuickAddBtn: "+ Save Spotify Link", searchPlaceholder: "Search saved links...",
+        mySongsTitle: "My Songs", mySongsDesc: "Your saved Spotify links stay here automatically.",
+        heroPlayAllBtn: "▶ Open in Player", quickAddPlaylistBtn: "+ Save Spotify Link",
+        noSong: "No link selected", selectOrAdd: "Pick a Spotify link from the list", navAccountLabel: "Account",
         accountTitle: "Account", tabProfile: "Profile", tabPassword: "Passwort", tabEdit: "Edit",
         lblName: "Username", lblBio: "Profile Bio", saveProfileBtn: "Save Profile",
         profileSaved: "Profile saved.", lblCurrentPass: "Current Passwort", lblNewPass: "New Passwort",
         savePassBtn: "Update Passwort", passUpdated: "Passwort updated.", lblLang: "Language",
-        lblAddAudio: "Add Audio Track (MP3 Filename or URL)", addCustomSongBtn: "Add Audio to My Songs",
-        resetDemoSongsBtn: "Restore Default List", spotifyModalTitle: "Add Spotify Playlist Link",
-        spotifyModalDesc: "Paste a Spotify playlist link without logging in, pick tracks, and transfer to My Songs.",
-        transferTracksBtn: "Transfer to My Songs"
+        lblAddAudio: "Quick Save Spotify Link", addCustomSongBtn: "Save Spotify Link",
+        resetDemoSongsBtn: "Restore Default Links", spotifyModalTitle: "Save & Play Spotify Link",
+        spotifyModalDesc: "Paste a Spotify playlist, album, or track link to save it on the site and play it.",
+        saveSpotifyLinkBtn: "Save", closeSpotifyModalDoneBtn: "Done",
+        invalidSpotify: "Please enter a valid open.spotify.com playlist/track/album link.",
+        savedSpotify: "Spotify link saved and loaded into the player."
     }
 };
 
-const defaultSongs = [
-    { id: "d1", title: "Gece Yolculuğu", artist: "Özel Seçki #1", source: "MP3", url: "sarki1.mp3" },
-    { id: "d2", title: "Yaz Akşamı", artist: "Özel Seçki #2", source: "MP3", url: "sarki2.mp3" },
-    { id: "d3", title: "Enerji Modu", artist: "Özel Seçki #3", source: "MP3", url: "sarki3.mp3" }
+// Varsayılan Spotify örnek listesi (kendi linkini ekleyip kaydedebilirsin)
+const defaultSpotifyItems = [
+    {
+        id: "sp_default_1",
+        title: "Today's Top Hits (Spotify)",
+        artist: "Playlist • Kayıtlı Spotify Bağlantısı",
+        source: "SPOTIFY",
+        url: "https://open.spotify.com/playlist/37i9dQZF1DXcBWIGoYBM5M"
+    },
+    {
+        id: "sp_default_2",
+        title: "Chill Hits (Spotify)",
+        artist: "Playlist • Kayıtlı Spotify Bağlantısı",
+        source: "SPOTIFY",
+        url: "https://open.spotify.com/playlist/37i9dQZF1DX4WYpdgoIcn6"
+    }
 ];
 
 const state = {
     lang: localStorage.getItem("vibe_lang") || "tr",
-    mySongs: JSON.parse(localStorage.getItem("vibe_songs")) || defaultSongs,
+    mySongs: JSON.parse(localStorage.getItem("vibe_spotify_items")) || defaultSpotifyItems,
     profileName: localStorage.getItem("vibe_name") || "Kaan",
-    profileBio: localStorage.getItem("vibe_bio") || "Müzik sever • Özel Liste",
+    profileBio: localStorage.getItem("vibe_bio") || "Müzik sever • Spotify Listesi",
     currentIndex: 0,
-    isPlaying: false,
-    candidateTracks: []
+    isActiveVisual: false
 };
 
-const audioEngine = document.getElementById("audioEngine");
 const songListEl = document.getElementById("songList");
 const searchInput = document.getElementById("searchInput");
 const currentTitleEl = document.getElementById("currentTitle");
 const currentArtistEl = document.getElementById("currentArtist");
 const playBtn = document.getElementById("playBtn");
-const seekBar = document.getElementById("seekBar");
-const timeCurrentEl = document.getElementById("timeCurrent");
-const timeTotalEl = document.getElementById("timeTotal");
-
-function formatTime(sec) {
-    if (!Number.isFinite(sec) || sec < 0) return "0:00";
-    const m = Math.floor(sec / 60);
-    const s = Math.floor(sec % 60);
-    return `${m}:${s < 10 ? "0" : ""}${s}`;
-}
+const miniCoverIcon = document.getElementById("miniCoverIcon");
+const heroArtIcon = document.getElementById("heroArtIcon");
+const brandLogo = document.getElementById("brandLogo");
+const spotifyIframe = document.getElementById("spotifyIframe");
+const embedStatusLabel = document.getElementById("embedStatusLabel");
+const openExternalSpotifyLink = document.getElementById("openExternalSpotifyLink");
 
 function saveState() {
     localStorage.setItem("vibe_lang", state.lang);
-    localStorage.setItem("vibe_songs", JSON.stringify(state.mySongs));
+    localStorage.setItem("vibe_spotify_items", JSON.stringify(state.mySongs));
     localStorage.setItem("vibe_name", state.profileName);
     localStorage.setItem("vibe_bio", state.profileBio);
+}
+
+function updateVisualLogos(active) {
+    state.isActiveVisual = active;
+    miniCoverIcon.textContent = active ? "🟢" : "🎵";
+    miniCoverIcon.classList.toggle("active", active);
+    heroArtIcon.textContent = active ? "🎶" : "🎧";
+    heroArtIcon.classList.toggle("playing", active);
+    brandLogo.textContent = active ? "▶" : "♫";
+    brandLogo.classList.toggle("active-pulse", active);
+    playBtn.textContent = active ? "🔊" : "▶";
+}
+
+function loadSpotifyItem(index, highlightActive = true) {
+    const t = i18n[state.lang];
+    const item = state.mySongs[index];
+    if (!item) {
+        currentTitleEl.textContent = t.noSong;
+        currentArtistEl.textContent = t.selectOrAdd;
+        spotifyIframe.src = "";
+        embedStatusLabel.textContent = t.noSong;
+        openExternalSpotifyLink.href = "#";
+        updateVisualLogos(false);
+        renderSongs(searchInput.value);
+        return;
+    }
+
+    state.currentIndex = index;
+    const parsed = parseSpotifyUrl(item.url);
+
+    currentTitleEl.textContent = item.title;
+    currentArtistEl.textContent = item.artist;
+
+    if (parsed) {
+        spotifyIframe.src = parsed.embedUrl;
+        openExternalSpotifyLink.href = parsed.externalUrl;
+        embedStatusLabel.textContent = `${item.title} (${parsed.type.toUpperCase()})`;
+    } else {
+        spotifyIframe.src = "";
+        openExternalSpotifyLink.href = item.url || "#";
+        embedStatusLabel.textContent = item.title;
+    }
+
+    updateVisualLogos(highlightActive);
+    renderSongs(searchInput.value);
 }
 
 function renderSongs(filter = "") {
@@ -111,6 +178,7 @@ function renderSongs(filter = "") {
         s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q)
     );
     songListEl.innerHTML = "";
+
     filtered.forEach((song) => {
         const realIdx = state.mySongs.findIndex(item => item.id === song.id);
         const isCurrent = realIdx === state.currentIndex;
@@ -118,97 +186,67 @@ function renderSongs(filter = "") {
         row.className = `song-row ${isCurrent ? "active" : ""}`;
         row.innerHTML = `
             <div class="song-row-left">
-                <span>${isCurrent && state.isPlaying ? "🔊" : realIdx + 1}</span>
+                <span class="song-icon-badge">${isCurrent && state.isActiveVisual ? "🟢" : "🎧"}</span>
                 <div>
                     <div><strong>${song.title}</strong></div>
                     <div class="song-artist">${song.artist}</div>
                 </div>
             </div>
-            <span class="badge-pill">${song.source}</span>
+            <span class="badge-pill">${isCurrent ? "AKTİF" : song.source}</span>
         `;
         row.addEventListener("click", () => {
-            state.currentIndex = realIdx;
-            loadTrack(Boolean(song.url));
+            loadSpotifyItem(realIdx, true);
         });
         songListEl.appendChild(row);
     });
 }
 
-function loadTrack(autoPlay = false) {
+function addSpotifyLinkToStorage(rawUrl, customTitle, customArtist) {
     const t = i18n[state.lang];
-    const song = state.mySongs[state.currentIndex];
-    if (!song) {
-        currentTitleEl.textContent = t.noSong;
-        currentArtistEl.textContent = t.selectOrAdd;
-        renderSongs(searchInput.value);
-        return;
+    const parsed = parseSpotifyUrl(rawUrl);
+    if (!parsed) {
+        return { ok: false, message: t.invalidSpotify };
     }
-    currentTitleEl.textContent = song.title;
-    currentArtistEl.textContent = song.artist;
-    state.isPlaying = false;
-    playBtn.textContent = "▶";
 
-    if (song.url) {
-        audioEngine.src = song.url;
-        audioEngine.load();
-        if (autoPlay) {
-            audioEngine.play().then(() => {
-                state.isPlaying = true;
-                playBtn.textContent = "⏸";
-                renderSongs(searchInput.value);
-            }).catch(() => {});
-        }
-    } else {
-        audioEngine.removeAttribute("src");
-    }
-    renderSongs(searchInput.value);
+    const typeLabel = parsed.type === "playlist" ? "Playlist" : parsed.type === "album" ? "Albüm" : "Şarkı";
+    const finalTitle = (customTitle || "").trim() || `Spotify ${typeLabel} (${parsed.id.slice(0, 6)}...)`;
+    const finalArtist = (customArtist || "").trim() || `${typeLabel} • Kayıtlı Spotify Bağlantısı`;
+
+    const newItem = {
+        id: `sp_${Date.now()}`,
+        title: finalTitle,
+        artist: finalArtist,
+        source: "SPOTIFY",
+        url: parsed.externalUrl
+    };
+
+    state.mySongs.unshift(newItem);
+    saveState();
+    loadSpotifyItem(0, true);
+    renderSavedLinksModalList();
+    return { ok: true, message: t.savedSpotify };
 }
 
 playBtn.addEventListener("click", () => {
-    const song = state.mySongs[state.currentIndex];
-    if (!song || !song.url) return;
-    if (audioEngine.paused) {
-        audioEngine.play().then(() => {
-            state.isPlaying = true;
-            playBtn.textContent = "⏸";
-            renderSongs(searchInput.value);
-        }).catch(() => {});
-    } else {
-        audioEngine.pause();
-        state.isPlaying = false;
-        playBtn.textContent = "▶";
-        renderSongs(searchInput.value);
-    }
+    if (!state.mySongs.length) return;
+    loadSpotifyItem(state.currentIndex, true);
 });
 
 document.getElementById("prevBtn").addEventListener("click", () => {
     if (!state.mySongs.length) return;
-    state.currentIndex = (state.currentIndex - 1 + state.mySongs.length) % state.mySongs.length;
-    loadTrack(true);
+    const prevIdx = (state.currentIndex - 1 + state.mySongs.length) % state.mySongs.length;
+    loadSpotifyItem(prevIdx, true);
 });
 
 document.getElementById("nextBtn").addEventListener("click", () => {
     if (!state.mySongs.length) return;
-    state.currentIndex = (state.currentIndex + 1) % state.mySongs.length;
-    loadTrack(true);
+    const nextIdx = (state.currentIndex + 1) % state.mySongs.length;
+    loadSpotifyItem(nextIdx, true);
 });
 
 document.getElementById("heroPlayAllBtn").addEventListener("click", () => {
     if (!state.mySongs.length) return;
-    state.currentIndex = 0;
-    loadTrack(true);
-});
-
-audioEngine.addEventListener("timeupdate", () => {
-    if (!audioEngine.duration) return;
-    seekBar.value = (audioEngine.currentTime / audioEngine.duration) * 100;
-    timeCurrentEl.textContent = formatTime(audioEngine.currentTime);
-    timeTotalEl.textContent = formatTime(audioEngine.duration);
-});
-
-seekBar.addEventListener("input", () => {
-    if (!audioEngine.duration) return;
-    audioEngine.currentTime = (Number(seekBar.value) / 100) * audioEngine.duration;
+    loadSpotifyItem(state.currentIndex, true);
 });
 
 searchInput.addEventListener("input", (e) => renderSongs(e.target.value));
@@ -258,69 +296,76 @@ document.querySelectorAll(".lang-btn").forEach(btn => {
 });
 
 document.getElementById("addCustomSongBtn").addEventListener("click", () => {
-    const title = document.getElementById("newSongTitleInput").value.trim();
-    const artist = document.getElementById("newSongArtistInput").value.trim() || "Özel Parça";
-    const url = document.getElementById("newSongUrlInput").value.trim();
-    if (!title || !url) return;
-    state.mySongs.unshift({ id: `mp3_${Date.now()}`, title, artist, source: "MP3", url });
-    state.currentIndex = 0;
-    saveState();
-    loadTrack(true);
+    const title = document.getElementById("newSongTitleInput").value;
+    const artist = document.getElementById("newSongArtistInput").value;
+    const url = document.getElementById("newSongUrlInput").value;
+    const res = addSpotifyLinkToStorage(url, title, artist);
+    if (!res.ok) {
+        alert(res.message);
+        return;
+    }
+    document.getElementById("newSongTitleInput").value = "";
+    document.getElementById("newSongArtistInput").value = "";
+    document.getElementById("newSongUrlInput").value = "";
     closeAccount();
 });
 
 document.getElementById("resetDemoSongsBtn").addEventListener("click", () => {
-    state.mySongs = [...defaultSongs];
-    state.currentIndex = 0;
+    state.mySongs = [...defaultSpotifyItems];
     saveState();
-    loadTrack(false);
+    loadSpotifyItem(0, true);
+    renderSavedLinksModalList();
 });
 
 const spotifyModal = document.getElementById("spotifyModal");
-const selectableTrackList = document.getElementById("selectableTrackList");
+const savedSpotifyLinksList = document.getElementById("savedSpotifyLinksList");
 const selectedCountText = document.getElementById("selectedCountText");
-const openSpotifyModal = () => spotifyModal.classList.add("open");
+const spotifyModalMsg = document.getElementById("spotifyModalMsg");
+
+function renderSavedLinksModalList() {
+    selectedCountText.textContent = `${state.mySongs.length} kayıt`;
+    savedSpotifyLinksList.innerHTML = "";
+    state.mySongs.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.className = "pick-row";
+        row.innerHTML = `
+            <div>
+                <div><strong>${item.title}</strong></div>
+                <div class="song-artist">${item.url}</div>
+            </div>
+            <button class="btn-glass" data-idx="${idx}">Çal</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => {
+            loadSpotifyItem(idx, true);
+            spotifyModal.classList.remove("open");
+        });
+        savedSpotifyLinksList.appendChild(row);
+    });
+}
+
+const openSpotifyModal = () => {
+    spotifyModalMsg.textContent = "";
+    renderSavedLinksModalList();
+    spotifyModal.classList.add("open");
+};
 const closeSpotifyModal = () => spotifyModal.classList.remove("open");
 
 ["sideSpotifyBtn", "sidebarQuickAddBtn", "quickAddPlaylistBtn", "mobileAddBtn"].forEach(id => {
     document.getElementById(id).addEventListener("click", openSpotifyModal);
 });
 document.getElementById("closeSpotifyModalBtn").addEventListener("click", closeSpotifyModal);
+document.getElementById("closeSpotifyModalDoneBtn").addEventListener("click", closeSpotifyModal);
 spotifyModal.addEventListener("click", (e) => { if (e.target === spotifyModal) closeSpotifyModal(); });
 
-function updateSelectedCount() {
-    selectedCountText.textContent = `${selectableTrackList.querySelectorAll("input:checked").length}`;
-}
-
-document.getElementById("loadPlaylistBtn").addEventListener("click", () => {
-    const link = document.getElementById("spotifyLinkInput").value.trim();
-    const match = link.match(/playlist\/([a-zA-Z0-9]+)/);
-    const label = match ? `Playlist (${match[1].slice(0, 6)}...)` : "Spotify Playlist";
-    state.candidateTracks = [
-        { id: `sp_${Date.now()}_1`, title: "Starlight Echoes", artist: label, source: "Spotify Link", url: "" },
-        { id: `sp_${Date.now()}_2`, title: "Velvet Horizon", artist: label, source: "Spotify Link", url: "" },
-        { id: `sp_${Date.now()}_3`, title: "Late Night City", artist: label, source: "Spotify Link", url: "" }
-    ];
-    selectableTrackList.innerHTML = "";
-    state.candidateTracks.forEach((track, idx) => {
-        const div = document.createElement("div");
-        div.className = "pick-row";
-        div.innerHTML = `<label><input type="checkbox" data-idx="${idx}" checked><span><strong>${track.title}</strong> — ${track.artist}</span></label>`;
-        div.querySelector("input").addEventListener("change", updateSelectedCount);
-        selectableTrackList.appendChild(div);
-    });
-    updateSelectedCount();
-});
-
-document.getElementById("transferTracksBtn").addEventListener("click", () => {
-    const checked = Array.from(selectableTrackList.querySelectorAll("input:checked"));
-    const toAdd = checked.map(cb => state.candidateTracks[Number(cb.dataset.idx)]).filter(Boolean);
-    if (!toAdd.length) return;
-    state.mySongs = [...toAdd, ...state.mySongs];
-    state.currentIndex = 0;
-    saveState();
-    loadTrack(false);
-    closeSpotifyModal();
+document.getElementById("saveSpotifyLinkBtn").addEventListener("click", () => {
+    const nameVal = document.getElementById("spotifyCustomNameInput").value;
+    const linkVal = document.getElementById("spotifyLinkInput").value;
+    const res = addSpotifyLinkToStorage(linkVal, nameVal, "");
+    spotifyModalMsg.textContent = res.message;
+    if (res.ok) {
+        document.getElementById("spotifyCustomNameInput").value = "";
+        document.getElementById("spotifyLinkInput").value = "";
+    }
 });
 
 function applyLanguage() {
@@ -332,9 +377,9 @@ function applyLanguage() {
         else el.textContent = t[key];
     });
     document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === state.lang));
-    loadTrack(false);
+    loadSpotifyItem(state.currentIndex, state.isActiveVisual);
 }
 
 initSplashIntro();
 applyLanguage();
-            
+    
